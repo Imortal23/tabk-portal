@@ -3,128 +3,115 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Портал ТАБК</title>
+<title>Кафедра ТАБК — учебная платформа</title>
+<meta name="description" content="Учебная платформа кафедры пропедевтики детских болезней ТГМУ им. Абуали ибни Сино: лекции, практические занятия, экзаменационные вопросы, силлабусы, тесты.">
+<link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap&subset=cyrillic-ext" rel="stylesheet">
 <style>
-/* VOICE everyday, study — calm and clinical, for 3rd-year students
-   IDEA a paediatric growth chart: the semester as one child's curve rising through six check-ups
-   PICTURE growth curve between z-score bands with six numbered stations = six lectures
-   COLOUR deep clinic blue ground on top, white below, sky bands, coral accent for "now"
-   TYPE Inter Tight 700 + Inter (Tajik Cyrillic covered), Arial fallback
-   LAYOUT laptop: title + language/Telegram row, chart full width beneath; phone: title, chart, nav */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1626);--ink:light-dark(#10223a,#e8eef6);--soft:light-dark(#5a6b80,#9fb0c4);--line:light-dark(#dbe3ec,#1f3350);--panel:light-dark(#f3f7fb,#0f2036);--blue:#0d3b66;--sky:#4fb3e8;--coral:#ff6b4a;--ok:light-dark(#0f7a4a,#5fd39a);--bad:light-dark(#c2361b,#ff8a70)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1626);--ink:light-dark(#10223a,#e8eef6);--soft:light-dark(#5a6b80,#9fb0c4);--line:light-dark(#dbe3ec,#1f3350);--panel:light-dark(#eef4fb,#0f2036);--blue:#0d3b66;--sky:#4fb3e8;--coral:#ff6b4a;--ok:light-dark(#0f7a4a,#5fd39a);--bad:light-dark(#c2361b,#ff8a70);--link:light-dark(#0d3b66,#7cc7f0)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
+html{scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Inter Tight",Arial,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
-h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:18px}
-h3{font-size:19px}
-a{color:inherit}
-.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.top{background:var(--blue);color:#fff}
-.top .wrap{display:grid;gap:18px}
-.meta{font-size:14px;color:#cfe3f5}
-h1{font-size:clamp(32px,4.6vw,50px);max-width:24ch}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-.langs{display:flex;gap:6px;flex-wrap:wrap}
-button{font:inherit;cursor:pointer}
-.lg{min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid #7fb4de;background:transparent;color:#fff;font-weight:600}
-.lg[aria-pressed=true]{background:#fff;color:var(--blue);border-color:#fff}
-.tg{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:22px;background:var(--coral);color:#fff;font-weight:600;text-decoration:none}
-.lg:focus-visible,.tg:focus-visible,.opt:focus-visible,.btn:focus-visible,.chip:focus-visible,nav a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
-.fig{position:relative;height:clamp(240px,30vw,320px)}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.fig text{font:13px Inter,Arial,sans-serif;fill:#fff}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px)}
-nav a{flex:none;display:flex;align-items:center;min-height:52px;padding:0 14px;text-decoration:none;font-weight:600;color:var(--soft);border-bottom:3px solid transparent}
-nav a.on{color:var(--ink);border-color:var(--coral)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
-.card{border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:10px;align-content:start;background:var(--bg)}
-.num{font:700 15px "Inter Tight",Arial;color:var(--coral)}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font-size:13px;padding:4px 10px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
-.chip.wait{color:var(--soft);border-style:dashed}
-.small{font-size:14px;color:var(--soft)}
-.cq{font-size:14px;margin:0;padding-left:20px}
-.cq li{margin:2px 0}
-details summary{cursor:pointer;font-weight:600;font-size:14px;min-height:32px}
-.quiz{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px;align-items:start}
-.topics{display:grid;gap:6px}
-.btn{min-height:44px;text-align:left;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+h1,h2,h3{font-family:"Inter Tight",Arial,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:20px}
+a{color:var(--link)}
+button{font:inherit;cursor:pointer;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+.bar{background:var(--blue);color:#fff;position:sticky;top:0;z-index:10}
+.bar .wrap{display:flex;align-items:center;gap:12px;min-height:68px;flex-wrap:wrap;padding-block:8px}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;flex:1 1 260px}
+.brand img{width:40px;height:auto}
+.brand b{font:700 17px/1.15 "Inter Tight",Arial}
+.brand small{display:block;font:400 13px Inter,Arial;color:#cfe3f5}
+.langs{display:flex;border:1.5px solid #7fb4de;border-radius:24px;overflow:hidden}
+.lg{min-height:42px;min-width:52px;padding:0 12px;border:0;background:transparent;color:#fff;font-weight:700}
+.lg[aria-pressed=true]{background:var(--sky);color:var(--blue)}
+.hero{background:linear-gradient(160deg,#0d3b66 0%,#12497c 70%,#1a5a91 100%);color:#fff;padding:clamp(28px,5vw,56px) 0}
+.hero h1{font-size:clamp(32px,5vw,50px);max-width:20ch}
+.hero p{color:#d6e8f7;max-width:60ch;font-size:17px;margin:14px 0 22px}
+.searchlab{display:block;font-weight:700;margin-bottom:8px}
+.search{width:100%;max-width:640px;min-height:54px;border-radius:12px;border:0;padding:0 18px;font:17px Inter,Arial;color:#10223a;background:#fff}
+.search:focus-visible,.lg:focus-visible,.row:focus-visible,.tab:focus-visible,.btn:focus-visible,.opt:focus-visible,.chip:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.quick{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;font-weight:600;text-decoration:none;background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+.chip.hot{background:var(--coral);border-color:var(--coral)}
+.sec{padding:clamp(28px,4vw,48px) 0;border-bottom:1px solid var(--line)}
+.sub{color:var(--soft);margin:6px 0 20px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+.card{background:var(--panel);border-radius:18px;padding:20px 20px 10px;border-bottom:5px solid #8cbde9}
+.yr{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
+.yr b{font:700 64px/0.9 "Inter Tight",Arial;color:var(--blue)}
+:root[data-theme=dark] .yr b{color:var(--sky)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .yr b{color:var(--sky)}}
+.yr span{font:700 26px "Inter Tight",Arial}
+.disc{font-weight:600;margin:0 0 8px;color:var(--soft)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:54px;padding:8px 6px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:18px}
+.row b{font-weight:700}
+.row.none{color:var(--soft)}
+.row .v{color:var(--soft);font-size:15px;white-space:nowrap;text-align:right}
+.row.none .v{font-style:italic}
+.crumbs{margin:18px 0 6px;font-size:15px}
+.ctitle{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px}
+.meta{color:var(--soft);margin:8px 0 0}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin:22px 0 0;position:sticky;top:68px;background:var(--bg);z-index:5}
+.tab{flex:none;min-height:50px;padding:0 14px;border:0;border-bottom:3px solid transparent;background:none;font-weight:600;color:var(--soft)}
+.tab[aria-selected=true]{color:var(--ink);border-color:var(--coral)}
+.cl{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px;align-items:center}
+.cl .btn{min-height:40px;padding:0 14px}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-weight:600}
 .btn[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.primary{background:var(--coral)!important;border-color:var(--coral)!important;color:#fff!important}
+ol.list{list-style:none;margin:10px 0 0;padding:0}
+ol.list li{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
+ol.list li::before{content:attr(data-n);font:700 18px "Inter Tight",Arial;color:var(--coral)}
+.h{color:var(--soft);font-size:14px;white-space:nowrap}
+.semh{font:700 15px Inter,Arial;color:var(--soft);margin:22px 0 0;padding:6px 0;border-bottom:2px solid var(--line)}
+.tlink{display:inline-block;margin-top:4px;font-size:14px;font-weight:600}
+.filter{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:10px;padding:0 14px;font:16px Inter,Arial;background:var(--bg);color:var(--ink);margin-top:14px}
+.docs{display:grid;gap:10px;margin-top:16px}
+.doc{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);font-weight:600;min-height:56px}
+.doc span{color:var(--soft);font-weight:500;font-size:14px;white-space:nowrap}
+.empty{color:var(--soft);font-style:italic;padding:16px 0}
+.res{display:grid;gap:8px;margin-top:14px}
+.ritem{display:block;padding:12px 14px;border-radius:10px;background:var(--panel);text-decoration:none;color:var(--ink)}
+.ritem small{display:block;color:var(--soft);font-size:13px;margin-bottom:2px}
+mark{background:#ffd9a8;color:#10223a;border-radius:3px}
+.quiz{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px;align-items:start;margin-top:18px}
+.topics{display:grid;gap:6px}
+.topics .btn{text-align:left}
 .qbox{border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,28px);background:var(--panel);display:grid;gap:14px}
 .prog{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
-.prog i{display:block;height:100%;background:var(--sky);transition:width .3s}
+.prog i{display:block;height:100%;background:var(--sky)}
 .qt{font:600 20px/1.3 "Inter Tight",Arial}
 .opts{display:grid;gap:8px}
-.opt{min-height:48px;text-align:left;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px}
+.opt{min-height:48px;text-align:left;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:16px}
 .opt.right{border-color:var(--ok);color:var(--ok);font-weight:600}
 .opt.wrong{border-color:var(--bad);color:var(--bad)}
 .ex{border-left:3px solid var(--sky);padding:4px 0 4px 12px;font-size:15px}
 .ex b{display:block}
 .act{display:flex;gap:8px;flex-wrap:wrap}
-.act .btn{text-align:center;font-weight:600}
-.primary{background:var(--coral)!important;border-color:var(--coral)!important;color:#fff!important}
-.score{font:700 clamp(44px,7vw,64px)/1 "Inter Tight",Arial;color:var(--blue)}
-:root[data-theme=dark] .score{color:var(--sky)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .score{color:var(--sky)}}
-.tbl{overflow-x:auto}
-table{border-collapse:collapse;width:100%}
-th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:14px;color:var(--soft);font-weight:600}
-.time{font:700 clamp(30px,4vw,42px)/1 "Inter Tight",Arial;white-space:nowrap}
-.slot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 22px;align-items:baseline;margin-bottom:22px}
-.news{display:grid;gap:12px}
-.post{border-left:4px solid var(--sky);padding:6px 0 6px 16px}
+.score{font:700 clamp(44px,7vw,64px)/1 "Inter Tight",Arial;color:var(--coral)}
+.post{border-left:4px solid var(--sky);padding:6px 0 6px 16px;margin-top:14px}
 .post time{font-size:14px;color:var(--soft)}
-footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
-@media(max-width:700px){.quiz{grid-template-columns:minmax(0,1fr)}.topics{grid-template-columns:repeat(2,minmax(0,1fr))}.btn{font-size:14px}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--soft)}}
-@media(prefers-reduced-motion:reduce){.prog i{transition:none}#curve{animation:none!important}}
-@keyframes draw{from{stroke-dashoffset:1600}to{stroke-dashoffset:0}}
+footer{padding:28px 0 40px;color:var(--soft);font-size:15px}
+footer .links{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px}
+@media(max-width:700px){.quiz{grid-template-columns:minmax(0,1fr)}.topics{grid-template-columns:repeat(2,minmax(0,1fr))}.topics .btn{font-size:14px}.tabs{top:0;position:static}}
 </style>
 </head>
 <body>
-<header class="band top">
-  <div class="wrap">
-    <div class="row">
-      <div class="meta" id="uni"></div>
-      <div class="langs" role="group" aria-label="Language">
-        <button class="lg" id="l-ru" data-l="ru">Русский</button>
-        <button class="lg" id="l-tj" data-l="tj">Тоҷикӣ</button>
-        <button class="lg" id="l-en" data-l="en">English</button>
-      </div>
-    </div>
-    <h1 id="h1"></h1>
-    <div class="row">
-      <div class="meta" id="sub"></div>
-      <a class="tg" href="https://t.me/+_DBCjh0E_4phZjEy" target="_blank" rel="noopener" id="tg"></a>
-    </div>
-    <div class="fig" aria-hidden="true"><svg id="chart"></svg></div>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="#"><img src="logo.png" alt=""><span><b id="dept"></b><small id="uni"></small></span></a>
+  <div class="langs" role="group" aria-label="Language">
+    <button class="lg" id="l-ru" data-l="ru">РУ</button><button class="lg" id="l-tj" data-l="tj">ТҶ</button><button class="lg" id="l-en" data-l="en">EN</button>
   </div>
-</header>
-<nav><div class="wrap" id="nav"></div></nav>
-<main>
-  <section class="band" id="lectures"><div class="wrap"><h2 data-t="lecH"></h2><p class="small" data-t="lecP"></p><div class="grid" id="lecGrid"></div></div></section>
-  <section class="band" id="tests" style="background:var(--panel)"><div class="wrap"><h2 data-t="testH"></h2><p class="small" data-t="testP"></p><div class="quiz"><div class="topics" id="topics"></div><div class="qbox" id="qbox" aria-live="polite"></div></div></div></section>
-  <section class="band" id="schedule"><div class="wrap"><h2 data-t="schH"></h2>
-    <div class="slot"><div class="time">9:50–11:20</div><div><b data-t="schDay"></b><div class="small" data-t="schNote"></div></div></div>
-    <div class="tbl"><table class="stack"><thead><tr><th>№</th><th data-t="thTopic"></th><th data-t="thHours"></th></tr></thead><tbody id="plan"></tbody></table></div>
-  </div></section>
-  <section class="band" id="news" style="background:var(--panel)"><div class="wrap"><h2 data-t="newsH"></h2><div class="news" id="newsList"></div></div></section>
-</main>
-<footer class="band"><div class="wrap" id="foot"></div></footer>
+</div></header>
+<main id="app"></main>
+<footer><div class="wrap"><div id="foot"></div><div class="links"><a href="#tests" id="f-tests"></a><a href="#news" id="f-news"></a><a href="https://t.me/+_DBCjh0E_4phZjEy" target="_blank" rel="noopener" id="f-tg"></a></div></div></footer>
+<script src="data.js"></script>
 <script>
 {
-const UI={
-ru:{uni:'ТГМУ им. Абуали ибни Сино · Кафедра пропедевтики детских болезней',h1:'Пропедевтика детских болезней: лекции 3 курса',sub:'Медицинский факультет · осенний семестр 2026–2027 · 6 лекций по 2 часа',tg:'Telegram-канал с материалами',nav:['Лекции','Тесты','Расписание','Объявления'],lecH:'Шесть лекций семестра',lecP:'Файлы лежат в Telegram-канале. Здесь — что уже готово по каждой теме и вопросы для подготовки.',testH:'Проверь себя',testP:'По 5 вопросов на тему, с разбором каждого ответа. Результат никуда не отправляется.',schH:'Расписание и план',schDay:'Среда, раз в две недели',schNote:'2 академических часа. Тема каждой лекции — по утверждённому плану ниже.',thTopic:'Тема',thHours:'Часы',newsH:'Объявления',ctrl:'Контрольные вопросы',mat:'Материалы',wait:'готовится',konspekt:'Конспект',cheat:'Шпаргалка',tests:'Тесты',online:'Онлайн-тест на сайте',lec:'Лекция',q:'Вопрос',of:'из',next:'Дальше',finish:'Результат',again:'Пройти заново',pick:'Выберите тему слева, чтобы начать.',right:'Верно.',wrong:'Неверно.',res:'верных ответов',total:'Всего',foot:'Гиёсов А. А., ассистент кафедры пропедевтики детских болезней · ТГМУ им. Абуали ибни Сино',start:'Начать'},
-tj:{uni:'МДТ «ДДТТ ба номи Абуалӣ ибни Сино» · Кафедраи пропедевтикаи бемориҳои кӯдакона',h1:'Пропедевтикаи бемориҳои кӯдакона: лексияҳои курси 3',sub:'Факултети тиббӣ · нимсолаи тирамоҳии 2026–2027 · 6 лексия, ҳар кадом 2 соат',tg:'Канали Telegram бо маводҳо',nav:['Лексияҳо','Тестҳо','Ҷадвал','Эълонҳо'],lecH:'Шаш лексияи нимсола',lecP:'Файлҳо дар канали Telegram ҷойгиранд. Дар ин ҷо — чӣ аллакай барои ҳар мавзӯъ тайёр аст ва саволҳо барои омодагӣ.',testH:'Худро санҷед',testP:'Барои ҳар мавзӯъ 5 савол бо шарҳи ҳар ҷавоб. Натиҷа ба ҳеҷ куҷо фиристода намешавад.',schH:'Ҷадвал ва нақша',schDay:'Чоршанбе, ҳар ду ҳафта',schNote:'2 соати академӣ. Мавзӯи ҳар лексия — мувофиқи нақшаи тасдиқшудаи поён.',thTopic:'Мавзӯъ',thHours:'Соат',newsH:'Эълонҳо',ctrl:'Саволҳои назоратӣ',mat:'Маводҳо',wait:'омода мешавад',konspekt:'Конспект',cheat:'Варақаи кӯтоҳ',tests:'Тестҳо',online:'Тести онлайн дар сайт',lec:'Лексия',q:'Савол',of:'аз',next:'Минбаъд',finish:'Натиҷа',again:'Аз нав',pick:'Барои оғоз аз тарафи чап мавзӯъро интихоб кунед.',right:'Дуруст.',wrong:'Нодуруст.',res:'ҷавоби дуруст',total:'Ҳамагӣ',foot:'Гиёсов А. А., ассистенти кафедраи пропедевтикаи бемориҳои кӯдакона · МДТ «ДДТТ ба номи Абуалӣ ибни Сино»',start:'Оғоз'},
-en:{uni:'SI "Avicenna Tajik State Medical University" · Department of propaedeutics of children\'s diseases',h1:'Propaedeutics of children\'s diseases: year 3 lectures',sub:'Faculty of Medicine · autumn semester 2026–2027 · 6 lectures, 2 hours each',tg:'Telegram channel with materials',nav:['Lectures','Tests','Schedule','Announcements'],lecH:'Six lectures this semester',lecP:'The files are in the Telegram channel. Here you see what is ready for each topic and the questions to prepare.',testH:'Test yourself',testP:'Five questions per topic, each answer explained. Your result is not sent anywhere.',schH:'Schedule and plan',schDay:'Wednesday, every two weeks',schNote:'2 academic hours. The topic of each lecture follows the approved plan below.',thTopic:'Topic',thHours:'Hours',newsH:'Announcements',ctrl:'Control questions',mat:'Materials',wait:'in preparation',konspekt:'Lecture notes',cheat:'Cheat sheet',tests:'Tests',online:'Online test on this site',lec:'Lecture',q:'Question',of:'of',next:'Next',finish:'See result',again:'Try again',pick:'Choose a topic on the left to begin.',right:'Correct.',wrong:'Not quite.',res:'correct answers',total:'Total',foot:'Ghiyosov A. A., assistant, Department of propaedeutics of children\'s diseases · SI "Avicenna Tajik State Medical University"',start:'Start'}};
-
 const T=[
 {ru:'Достижения современной педиатрии. Периоды детского возраста. Конвенция о правах ребёнка. Физическое развитие',tj:'Дастовардҳои педиатрияи муосир. Давраҳои синни кӯдакӣ. Конвенсия дар бораи ҳуқуқи кӯдак. Инкишофи ҷисмонӣ',en:'Achievements of modern paediatrics. Periods of childhood. Convention on the Rights of the Child. Physical development',short:{ru:'Периоды',tj:'Давраҳо',en:'Periods'},
  mat:[],cq:{ru:['Какие периоды детского возраста выделяют и чем опасен каждый?','Чем стандарты роста ВОЗ 2006 года отличаются от прежних референсов?','Как читать z-оценку и какие пороги означают задержку роста и истощение?','Какие статьи Конвенции о правах ребёнка касаются работы врача?','Как правильно измерить массу, длину, окружность головы и груди?'],tj:['Кадом давраҳои синни кӯдакиро ҷудо мекунанд ва хатари ҳар кадом дар чист?','Стандартҳои рушди ТУТ-и соли 2006 аз референсҳои пешина чӣ фарқ доранд?','Z-баҳоро чӣ тавр мехонанд ва кадом ҳудудҳо қадпастӣ ва лоғариро нишон медиҳанд?','Кадом моддаҳои Конвенсия ба кори духтур дахл доранд?','Вазн, қад, давраи сар ва синаро чӣ тавр дуруст чен мекунанд?'],en:['Which periods of childhood are distinguished, and what risk does each carry?','How do the 2006 WHO growth standards differ from earlier references?','How is a z-score read, and which cut-offs mean stunting and wasting?','Which articles of the Convention concern a doctor\'s work?','How are weight, length, head and chest circumference measured correctly?']}},
@@ -173,75 +160,96 @@ const Q=[
   {q:L('Сколько раз нужно получить повышенное АД, прежде чем ставить артериальную гипертензию ребёнку?','Пеш аз гузоштани ташхиси гипертензияи шараёнӣ ба кӯдак фишори баландро чанд маротиба бояд ба даст овард?','How many visits with high BP are needed before diagnosing hypertension in a child?'),o:[L('Один','Як','One'),L('Три визита','Се ташриф','Three visits'),L('Два измерения за один приём','Ду ченкунӣ дар як қабул','Two readings at one visit'),L('Достаточно жалобы на головную боль','Шикояти дарди сар кофист','A headache complaint is enough')],a:1,e:L('По AAP 2017 диагноз ставят после повышенного АД на трёх разных визитах, при правильной манжете и спокойном ребёнке.','Аз рӯи AAP 2017 ташхис пас аз фишори баланд дар се ташрифи гуногун, бо манжетаи дуруст ва кӯдаки ором гузошта мешавад.','Per AAP 2017, diagnose after high readings at three separate visits, with the right cuff and a calm child.')} ]];
 
 const NEWS=[
-{d:'28.11.2026',t:L('Портал открыт','Портал кушода шуд','The portal is open'),b:L('Здесь собраны план лекций, онлайн-тесты по всем шести темам и расписание. Сами файлы — конспекты и шпаргалки — по-прежнему в Telegram-канале.','Дар ин ҷо нақшаи лексияҳо, тестҳои онлайн аз рӯи ҳамаи шаш мавзӯъ ва ҷадвал ҷамъ оварда шудаанд. Худи файлҳо — конспектҳо ва варақаҳои кӯтоҳ — мисли пештара дар канали Telegram.','This page holds the lecture plan, online tests for all six topics and the schedule. The files themselves, notes and cheat sheets, are still in the Telegram channel.')}];
+{d:'28.11.2026',t:L('Портал открыт','Портал кушода шуд','The portal is open'),b:L('Здесь собраны лекции, практические занятия, СРС, экзаменационные вопросы и силлабусы по каждому курсу, а также онлайн-тесты по лекциям. Конспекты и шпаргалки — в Telegram-канале.','Дар ин ҷо лексияҳо, дарсҳои амалӣ, КМД, саволҳои имтиҳонӣ ва силлабусҳо барои ҳар курс, инчунин тестҳои онлайн аз рӯи лексияҳо ҷамъ оварда шудаанд. Конспектҳо ва варақаҳои кӯтоҳ — дар канали Telegram.','Lectures, practical classes, SIW, exam questions and syllabi for every course are here, plus online lecture tests. Notes and cheat sheets are in the Telegram channel.')}];
 
+
+const UI={
+ru:{dept:'Кафедра пропедевтики детских болезней',uni:'ТГМУ им. Абуали ибни Сино',h1:'Учебная платформа кафедры пропедевтики детских болезней',lead:'Лекции, практические занятия, СРС, экзаменационные вопросы и силлабусы по каждому курсу. Вход не нужен.',search:'Поиск по темам',ph:'Например: рахит',tests:'Тесты по лекциям',news:'Объявления',tg:'Telegram-канал',fac:{med:'Медицинский факультет',ped:'Педиатрический факультет',int:'Иностранные студенты'},facsub:{med:'Лечебное дело',ped:'Педиатрия',int:'General medicine'},disc:{prop:'Пропедевтика детских болезней',clin:'Клинические навыки',com:'Клинические (коммуникативные) навыки'},kurs:'курс',lec:'Лекции',prac:'Практические занятия',siw:'СРС',exam:'Экзаменационные вопросы',syl:'Силлабус',chrono:'Хронометраж занятий',none:'пока нет',topics:n=>n+' тем',qs:n=>n+' вопр.',sem:'Семестр',hours:'ч',home:'Главная',docs:'Документы',lang:'Язык материалов:',filter:'Найти в списке…',nores:'Ничего не найдено.',test:'Пройти тест',open:'Открыть PDF',q:'Вопрос',of:'из',next:'Дальше',finish:'Результат',again:'Заново',pick:'Выберите тему, чтобы начать.',right:'Верно.',wrong:'Неверно.',res:'верных ответов',start:'Начать',testsP:'По 5 вопросов на тему, с разбором ответа. Результат никуда не отправляется.',found:n=>'Найдено: '+n,more:'Показаны первые 40.',foot:'Кафедра пропедевтики детских болезней · ТГМУ им. Абуали ибни Сино · Материалы готовит Гиёсов А. А., ассистент кафедры',back:'← Все курсы',tjnote:''},
+tj:{dept:'Кафедраи таълими асосҳои бемориҳои кӯдакона',uni:'МДТ «ДДТТ ба номи Абуалӣ ибни Сино»',h1:'Платформаи таълимии кафедраи таълими асосҳои бемориҳои кӯдакона',lead:'Лексияҳо, дарсҳои амалӣ, КМД, саволҳои имтиҳонӣ ва силлабусҳо барои ҳар курс. Воридшавӣ лозим нест.',search:'Ҷустуҷӯ аз рӯи мавзӯъ',ph:'Масалан: рахит',tests:'Тестҳо аз рӯи лексияҳо',news:'Эълонҳо',tg:'Канали Telegram',fac:{med:'Факултети тиббӣ',ped:'Факултети педиатрӣ',int:'Донишҷӯёни хориҷӣ'},facsub:{med:'Кори табобатӣ',ped:'Педиатрия',int:'General medicine'},disc:{prop:'Таълими асосҳои бемориҳои кӯдакона',clin:'Малакаҳои клиникӣ',com:'Малакаҳои клиникӣ (муоширатӣ)'},kurs:'курс',lec:'Лексияҳо',prac:'Дарсҳои амалӣ',siw:'КМД',exam:'Саволҳои имтиҳонӣ',syl:'Силлабус',chrono:'Хронометражи дарсҳо',none:'ҳоло нест',topics:n=>n+' мавзӯъ',qs:n=>n+' савол',sem:'Нимсола',hours:'с',home:'Асосӣ',docs:'Ҳуҷҷатҳо',lang:'Забони маводҳо:',filter:'Дар рӯйхат ҷустуҷӯ…',nores:'Чизе ёфт нашуд.',test:'Тест супоридан',open:'Кушодани PDF',q:'Савол',of:'аз',next:'Минбаъд',finish:'Натиҷа',again:'Аз нав',pick:'Барои оғоз мавзӯъро интихоб кунед.',right:'Дуруст.',wrong:'Нодуруст.',res:'ҷавоби дуруст',start:'Оғоз',testsP:'Барои ҳар мавзӯъ 5 савол бо шарҳи ҷавоб. Натиҷа ба ҳеҷ куҷо фиристода намешавад.',found:n=>'Ёфт шуд: '+n,more:'40-тои аввал нишон дода шудаанд.',foot:'Кафедраи таълими асосҳои бемориҳои кӯдакона · МДТ «ДДТТ ба номи Абуалӣ ибни Сино» · Маводҳоро Гиёсов А. А., ассистенти кафедра, омода мекунад',back:'← Ҳамаи курсҳо'},
+en:{dept:"Department of propaedeutics of children's diseases",uni:'SI "Avicenna Tajik State Medical University"',h1:"Learning platform of the Department of propaedeutics of children's diseases",lead:'Lectures, practical classes, SIW, exam questions and syllabi for every course. No login needed.',search:'Search topics',ph:'For example: rickets',tests:'Lecture tests',news:'Announcements',tg:'Telegram channel',fac:{med:'Faculty of Medicine',ped:'Faculty of Paediatrics',int:'International students'},facsub:{med:'General medicine',ped:'Paediatrics',int:'General medicine'},disc:{prop:"Propaedeutics of children's diseases",clin:'Clinical skills',com:'Clinical (communication) skills'},kurs:'year',lec:'Lectures',prac:'Practical classes',siw:'SIW',exam:'Exam questions',syl:'Syllabus',chrono:'Class timing',none:'not yet',topics:n=>n+' topics',qs:n=>n+' questions',sem:'Semester',hours:'h',home:'Home',docs:'Documents',lang:'Materials language:',filter:'Filter this list…',nores:'Nothing found.',test:'Take the test',open:'Open PDF',q:'Question',of:'of',next:'Next',finish:'See result',again:'Try again',pick:'Choose a topic to begin.',right:'Correct.',wrong:'Not quite.',res:'correct answers',start:'Start',testsP:'Five questions per topic, each answer explained. Your result is not sent anywhere.',found:n=>'Found: '+n,more:'Showing the first 40.',foot:"Department of propaedeutics of children's diseases · SI \"Avicenna Tajik State Medical University\" · Materials by Ghiyosov A. A., assistant",back:'← All courses'}};
+const LN={ru:'РУ',tj:'ТҶ',en:'EN'};
+const C=window.COURSES||[];
 let lang='ru';try{lang=localStorage.getItem('tabk-lang')||'ru'}catch(e){}
 if(!UI[lang])lang='ru';
+const cl={};let tab='lec',flt='';
 let cur=null,qi=0,score=0,answered=false;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const LN={ru:'RU',tj:'TJ',en:'EN'};
-
-let drawn=false;
-function chart(){const s=$('chart');const W=s.clientWidth,H=s.clientHeight;if(!W)return;
- const m={l:8,r:8,t:24,b:30};const w=W-m.l-m.r,h=H-m.t-m.b;
- const y=(x,z)=>m.t+h-(h*(0.12+0.62*Math.sqrt(x))+z*h*0.09);
- const X=x=>m.l+x*w;const path=(z)=>{let p='';for(let i=0;i<=40;i++){const x=i/40;p+=(i?'L':'M')+X(x).toFixed(1)+' '+y(x,z).toFixed(1)}return p};
- const band=(z1,z2,c,o)=>{let p=path(z2);for(let i=40;i>=0;i--){const x=i/40;p+='L'+X(x).toFixed(1)+' '+y(x,z1).toFixed(1)}return `<path d="${p}Z" fill="${c}" opacity="${o}"/>`};
- let g=band(-3,3,'#4fb3e8',.16)+band(-2,2,'#4fb3e8',.22)+band(-1,1,'#4fb3e8',.28);
- for(let i=0;i<=10;i++){g+=`<line x1="${X(i/10)}" x2="${X(i/10)}" y1="${m.t}" y2="${m.t+h}" stroke="#fff" stroke-opacity=".08"/>`}
- g+=`<path id="curve" d="${path(0)}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="1600" ${drawn?'':'style="animation:draw 1.6s ease-out both"'}/>`;drawn=true;
- const narrow=W<520;
- T.forEach((t,i)=>{const x=0.08+i*0.168,cx=X(x),cy=y(x,0);
-  g+=`<circle cx="${cx}" cy="${cy}" r="${narrow?13:16}" fill="#0d3b66" stroke="#ff6b4a" stroke-width="3"/><text x="${cx}" y="${cy+4.5}" text-anchor="middle" style="font-weight:700;font-size:${narrow?12:14}px">${i+1}</text>`;
-  if(!narrow){const lab=esc(t.short[lang]);const ly=cy+34;g+=`<text x="${cx}" y="${Math.min(ly,H-8)}" text-anchor="${i===5?'end':i===0?'start':'middle'}" style="font-size:13px;opacity:.9">${lab}</text>`}});
- const zl=[['+2 SD',2],['0',0],['−2 SD',-2]];if(!narrow)zl.forEach(([l,z])=>{g+=`<text x="${W-m.r}" y="${y(1,z)-6}" text-anchor="end" style="font-size:12px;opacity:.6">${l}</text>`});
- s.innerHTML=g}
-const ro=new ResizeObserver(chart);ro.observe($('chart'));
-
-function render(){const u=UI[lang];document.documentElement.lang=lang==='tj'?'tg':lang;
- for(const k of['uni','h1','sub','tg'])$(k).textContent=u[k];
- document.querySelectorAll('[data-t]').forEach(e=>e.textContent=u[e.dataset.t]);
- document.querySelectorAll('.lg').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
- const ids=['lectures','tests','schedule','news'];
- $('nav').innerHTML=ids.map((id,i)=>`<a href="#${id}" id="n-${id}">${esc(u.nav[i])}</a>`).join('');
- $('lecGrid').innerHTML=T.map((t,i)=>{const chips=t.mat.length?t.mat.map(([k,ls])=>`<span class="chip">${esc(u[k])} · ${ls.split(' ').map(x=>LN[x]).join(' / ')}</span>`).join(''):`<span class="chip wait">${esc(u.konspekt)} · ${esc(u.wait)}</span>`;
-  return `<article class="card"><div class="num">${esc(u.lec)} ${i+1}</div><h3>${esc(t[lang])}</h3><div class="chips">${chips}<a class="chip" href="#tests" data-go="${i}">${esc(u.online)}</a></div><details><summary>${esc(u.ctrl)}</summary><ol class="cq">${t.cq[lang].map(c=>`<li>${esc(c)}</li>`).join('')}</ol></details></article>`}).join('');
- $('topics').innerHTML=T.map((t,i)=>`<button class="btn" id="tp-${i}" data-i="${i}" aria-pressed="${cur===i}">${i+1}. ${esc(t.short[lang])}</button>`).join('');
- $('plan').innerHTML=T.map((t,i)=>`<tr><td>${i+1}</td><td>${esc(t[lang])}</td><td>2</td></tr>`).join('')+`<tr><td></td><td><b>${esc(u.total)}</b></td><td><b>12</b></td></tr>`;
- $('newsList').innerHTML=NEWS.map(n=>`<article class="post"><time>${esc(n.d)}</time><h3>${esc(n.t[lang])}</h3><p style="margin:6px 0 0">${esc(n.b[lang])}</p></article>`).join('');
- $('foot').textContent=u.foot;
- document.querySelectorAll('.stack td:not([data-l])').forEach(c=>{c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex]?.textContent||''});
- document.querySelectorAll('.stack td').forEach(c=>{c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex]?.textContent||''});
- navOn();chart();quiz()}
-
-function quiz(){const u=UI[lang],box=$('qbox');
- if(cur===null){box.innerHTML=`<p class="qt" style="margin:0">${esc(u.pick)}</p><div class="act"><button class="btn primary" id="q-start" data-i="0">${esc(u.start)}: 1. ${esc(T[0].short[lang])}</button></div>`;return}
+const u=()=>UI[lang];
+const pickLang=c=>cl[c.id]&&c.langs.includes(cl[c.id])?cl[c.id]:(c.langs.includes(lang)?lang:c.langs[0]);
+const D=c=>c.data[pickLang(c)];
+const langs=ls=>ls.map(l=>LN[l]).join(' · ');
+function card(c){const d=D(c),U=u();
+ const r=(k,val,href)=>val?`<a class="row" href="${href}"><b>${esc(U[k])}</b><span class="v">${esc(val)}</span></a>`:`<div class="row none"><span>${esc(U[k])}</span><span class="v">${esc(U.none)}</span></div>`;
+ return `<article class="card"><div class="yr"><b>${c.year}</b><span>${esc(U.kurs)}</span></div><p class="disc">${esc(U.disc[c.d])}</p>`+
+ r('lec',d.lec&&d.lec.length?U.topics(d.lec.length):'',`#${c.id}-lec`)+
+ r('prac',d.prac&&d.prac.length?U.topics(d.prac.length):'',`#${c.id}-prac`)+
+ r('siw',d.siw&&d.siw.length?U.topics(d.siw.length):'',`#${c.id}-siw`)+
+ r('exam',d.exam&&d.exam.length?U.qs(d.exam.length):'',`#${c.id}-exam`)+
+ r('syl',langs(c.langs),`#${c.id}-docs`)+r('chrono','','')+`</article>`}
+function home(){const U=u();
+ let h=`<section class="hero"><div class="wrap"><h1>${esc(U.h1)}</h1><p>${esc(U.lead)}</p><label class="searchlab" for="q">${esc(U.search)}</label><input class="search" id="q" type="search" placeholder="${esc(U.ph)}" value="${esc(flt)}" autocomplete="off"><div id="res" class="res" aria-live="polite"></div><div class="quick"><a class="chip hot" href="#tests">${esc(U.tests)}</a><a class="chip" href="#news">${esc(U.news)}</a><a class="chip" href="https://t.me/+_DBCjh0E_4phZjEy" target="_blank" rel="noopener">${esc(U.tg)}</a></div></div></section>`;
+ for(const f of['med','ped','int']){const cs=C.filter(c=>c.fac===f);if(!cs.length)continue;
+  h+=`<section class="sec"><div class="wrap"><h2>${esc(U.fac[f])}</h2><p class="sub">${esc(U.facsub[f])}</p><div class="grid">${cs.map(card).join('')}</div></div></section>`}
+ $('app').innerHTML=h;search();
+ $('q').addEventListener('input',e=>{flt=e.target.value;search()})}
+function hl(t,q){const i=t.toLowerCase().indexOf(q);if(i<0)return esc(t);return esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length))}
+function search(){const box=$('res');if(!box)return;const q=flt.trim().toLowerCase();if(q.length<2){box.innerHTML='';return}
+ const U=u(),out=[];
+ for(const c of C){const d=D(c);for(const k of['lec','prac','siw','exam']){(d[k]||[]).forEach((x,i)=>{const t=typeof x==='string'?x:x.t;if(t.toLowerCase().includes(q))out.push({c,k,t,i})})}}
+ box.innerHTML=out.length?`<div style="color:#d6e8f7">${esc(U.found(out.length))}${out.length>40?' '+esc(U.more):''}</div>`+out.slice(0,40).map(o=>`<a class="ritem" href="#${o.c.id}-${o.k}"><small>${esc(U.fac[o.c.fac])} · ${o.c.year} ${esc(U.kurs)} · ${esc(U[o.k])}</small>${hl(o.t,q)}</a>`).join(''):`<div style="color:#d6e8f7">${esc(U.nores)}</div>`}
+function course(c,t){const U=u(),pl=pickLang(c),d=c.data[pl];tab=t;
+ const tabs=['lec','prac','siw','exam','docs'].filter(k=>k==='docs'||(d[k]&&d[k].length));
+ if(!tabs.includes(tab))tab=tabs[0];
+ let h=`<section class="sec"><div class="wrap"><div class="crumbs"><a href="#">${esc(U.back)}</a></div><div class="ctitle"><h2>${esc(U.disc[c.d])}</h2></div><p class="meta">${esc(U.fac[c.fac])} · ${c.year} ${esc(U.kurs)} · ${esc(U.sem)} ${esc(c.sem)}</p>`;
+ if(c.langs.length>1)h+=`<div class="cl"><span class="h">${esc(U.lang)}</span>${c.langs.map(l=>`<button class="btn" data-cl="${l}" aria-pressed="${l===pl}">${LN[l]}</button>`).join('')}</div>`;
+ h+=`<div class="tabs" role="tablist">${tabs.map(k=>`<a class="tab" role="tab" href="#${c.id}-${k}" aria-selected="${k===tab}" style="display:flex;align-items:center;text-decoration:none">${esc(U[k==='docs'?'docs':k])}</a>`).join('')}</div><div id="panel"></div></div></section>`;
+ $('app').innerHTML=h;panel(c)}
+function panel(c){const U=u(),pl=pickLang(c),d=c.data[pl],p=$('panel');
+ if(tab==='docs'){p.innerHTML=`<div class="docs">${c.langs.map(l=>`<a class="doc" href="syllabus-${c.file}-${l}.pdf" target="_blank" rel="noopener">${esc(U.syl)} · ${LN[l]}<span>${esc(U.open)}</span></a>`).join('')}<div class="doc" style="color:var(--soft)">${esc(U.chrono)}<span><i>${esc(U.none)}</i></span></div></div>`;return}
+ const items=d[tab]||[];
+ const qz=(c.d==='prop'&&tab==='lec')?6:0;
+ p.innerHTML=`<input class="filter" id="flt" type="search" placeholder="${esc(U.filter)}" value=""><div id="lst"></div>`;
+ const draw=()=>{const q=($('flt').value||'').trim().toLowerCase();let h='',sem=null,open=false,n=0;
+  items.forEach((x,i)=>{const t=typeof x==='string'?x:x.t;if(q&&!t.toLowerCase().includes(q))return;n++;
+   const s=typeof x==='string'?null:x.s;
+   if(s!==sem&&s){if(open)h+='</ol>';h+=`<div class="semh">${esc(U.sem)} ${s}</div><ol class="list">`;open=true;sem=s}
+   else if(!open){h+=`<ol class="list">`;open=true}
+   const hrs=typeof x==='string'||!x.h?'':`${esc(x.h)} ${esc(U.hours)}`;
+   const test=qz&&i<6?`<a class="tlink" href="#tests" data-qt="${i}">${esc(U.test)} →</a>`:'';
+   h+=`<li data-n="${i+1}"><div>${q?hl(t,q):esc(t)}${test?'<br>'+test:''}</div><span class="h">${hrs}</span></li>`});
+  if(open)h+='</ol>';$('lst').innerHTML=n?h:`<p class="empty">${esc(U.nores)}</p>`};
+ $('flt').addEventListener('input',draw);draw()}
+function tests(){const U=u();$('app').innerHTML=`<section class="sec"><div class="wrap"><div class="crumbs"><a href="#">${esc(U.back)}</a></div><h2>${esc(U.tests)}</h2><p class="sub">${esc(U.testsP)}</p><div class="quiz"><div class="topics" id="topics"></div><div class="qbox" id="qbox" aria-live="polite"></div></div></div></section>`;
+ $('topics').innerHTML=T.map((t,i)=>`<button class="btn" data-i="${i}" aria-pressed="${cur===i}">${i+1}. ${esc(t.short[lang])}</button>`).join('');quiz()}
+function quiz(){const U=u(),box=$('qbox');if(!box)return;
+ if(cur===null){box.innerHTML=`<p class="qt" style="margin:0">${esc(U.pick)}</p><div class="act"><button class="btn primary" data-i="0">${esc(U.start)}: 1. ${esc(T[0].short[lang])}</button></div>`;return}
  const set=Q[cur];
- if(qi>=set.length){box.innerHTML=`<div class="small">${esc(u.lec)} ${cur+1}</div><div class="score">${score}/${set.length}</div><div>${esc(u.res)}</div><div class="act"><button class="btn primary" id="q-again">${esc(u.again)}</button>${cur<5?`<button class="btn" id="q-nexttopic" data-i="${cur+1}">${cur+2}. ${esc(T[cur+1].short[lang])} →</button>`:''}</div>`;return}
+ if(qi>=set.length){box.innerHTML=`<div class="h">${esc(T[cur][lang])}</div><div class="score">${score}/${set.length}</div><div>${esc(U.res)}</div><div class="act"><button class="btn primary" id="q-again">${esc(U.again)}</button>${cur<5?`<button class="btn" data-i="${cur+1}">${cur+2}. ${esc(T[cur+1].short[lang])} →</button>`:''}</div>`;return}
  const it=set[qi];
- box.innerHTML=`<div class="small">${esc(u.lec)} ${cur+1} · ${esc(u.q)} ${qi+1} ${esc(u.of)} ${set.length}</div><div class="prog"><i style="width:${qi/set.length*100}%"></i></div><div class="qt">${esc(it.q[lang])}</div><div class="opts">${it.o.map((o,j)=>`<button class="opt" id="o-${j}" data-j="${j}">${esc(o[lang])}</button>`).join('')}</div><div id="fb"></div>`}
-
-function answer(j){if(answered)return;answered=true;const u=UI[lang],it=Q[cur][qi],ok=j===it.a;if(ok)score++;
+ box.innerHTML=`<div class="h">${cur+1}. ${esc(T[cur].short[lang])} · ${esc(U.q)} ${qi+1} ${esc(U.of)} ${set.length}</div><div class="prog"><i style="width:${qi/set.length*100}%"></i></div><div class="qt">${esc(it.q[lang])}</div><div class="opts">${it.o.map((o,j)=>`<button class="opt" data-j="${j}">${esc(o[lang])}</button>`).join('')}</div><div id="fb"></div>`}
+function answer(j){if(answered)return;answered=true;const U=u(),it=Q[cur][qi],ok=j===it.a;if(ok)score++;
  document.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(k===it.a)b.classList.add('right');else if(k===j)b.classList.add('wrong')});
- const last=qi===Q[cur].length-1;
- $('fb').innerHTML=`<div class="ex"><b style="color:var(${ok?'--ok':'--bad'})">${esc(ok?u.right:u.wrong)}</b>${esc(it.e[lang])}</div><div class="act" style="margin-top:12px"><button class="btn primary" id="q-next">${esc(last?u.finish:u.next)}</button></div>`;
- $('q-next').focus()}
-
-function pick(i){cur=i;qi=0;score=0;answered=false;render()}
+ $('fb').innerHTML=`<div class="ex"><b style="color:var(${ok?'--ok':'--bad'})">${esc(ok?U.right:U.wrong)}</b>${esc(it.e[lang])}</div><div class="act" style="margin-top:12px"><button class="btn primary" id="q-next">${esc(qi===Q[cur].length-1?U.finish:U.next)}</button></div>`;$('q-next').focus()}
+function pick(i){cur=i;qi=0;score=0;answered=false;tests()}
+function news(){const U=u();$('app').innerHTML=`<section class="sec"><div class="wrap"><div class="crumbs"><a href="#">${esc(U.back)}</a></div><h2>${esc(U.news)}</h2>${NEWS.map(n=>`<article class="post"><time>${esc(n.d)}</time><h3>${esc(n.t[lang])}</h3><p style="margin:6px 0 0">${esc(n.b[lang])}</p></article>`).join('')}</div></section>`}
+function route(scroll){const U=u();document.documentElement.lang=lang==='tj'?'tg':lang;
+ $('dept').textContent=U.dept;$('uni').textContent=U.uni;$('foot').textContent=U.foot;$('f-tests').textContent=U.tests;$('f-news').textContent=U.news;$('f-tg').textContent=U.tg;
+ document.querySelectorAll('.lg').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+ const h=location.hash.slice(1);
+ if(h==='tests')tests();else if(h==='news')news();
+ else{const m=h.match(/^([a-z0-9]+)-(lec|prac|siw|exam|docs)$/);const c=m&&C.find(x=>x.id===m[1]);if(c)course(c,m[2]);else home()}
+ if(scroll)scrollTo(0,0)}
+addEventListener('hashchange',()=>route(true));
 document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;
- if(t.classList.contains('lg')){lang=t.dataset.l;try{localStorage.setItem('tabk-lang',lang)}catch(x){}render();return}
- if(t.dataset.go!==undefined){pick(+t.dataset.go);return}
- if(t.closest('#topics')||t.id==='q-start'||t.id==='q-nexttopic'){pick(+t.dataset.i);return}
+ if(t.classList.contains('lg')){lang=t.dataset.l;try{localStorage.setItem('tabk-lang',lang)}catch(x){}route(false);return}
+ if(t.dataset.cl){const m=location.hash.slice(1).match(/^([a-z0-9]+)-/);if(m){cl[m[1]]=t.dataset.cl;route(false)}return}
+ if(t.dataset.qt!==undefined){cur=+t.dataset.qt;qi=0;score=0;answered=false;return}
+ if(t.dataset.i!==undefined){pick(+t.dataset.i);return}
  if(t.classList.contains('opt')){answer(+t.dataset.j);return}
  if(t.id==='q-next'){qi++;answered=false;quiz();return}
  if(t.id==='q-again'){pick(cur)}});
-
-function navOn(){const ids=['lectures','tests','schedule','news'];let on=ids[0];for(const id of ids){const r=$(id).getBoundingClientRect();if(r.top<120)on=id}
- ids.forEach(id=>{const a=$('n-'+id);if(a)a.classList.toggle('on',id===on)})}
-addEventListener('scroll',navOn,{passive:true});
-render();
-if(location.hash){const el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView()}
+route(false);
 }
 </script>
 </body>
