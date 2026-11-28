@@ -95,8 +95,37 @@ mark{background:#ffd9a8;color:#10223a;border-radius:3px}
 .score{font:700 clamp(44px,7vw,64px)/1 "Inter Tight",Arial;color:var(--coral)}
 .post{border-left:4px solid var(--sky);padding:6px 0 6px 16px;margin-top:14px}
 .post time{font-size:14px;color:var(--soft)}
+.toc{border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;margin:16px 0}
+.toc summary{font-weight:700;font-size:18px;cursor:pointer;min-height:36px}
+.toc ol{margin:8px 0 0;padding-left:20px}.toc li{margin:6px 0}
+.doctext{background:var(--panel);border-radius:16px;padding:clamp(14px,3vw,28px);overflow-x:auto;font-size:15px}
+.doctext table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}
+.doctext td,.doctext th{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+.doctext h3{font-size:20px;margin:26px 0 8px;scroll-margin-top:80px}
+.doctext h4{font-size:17px;margin:18px 0 6px}
+.upd{color:var(--soft);font-size:15px}
+.form{display:grid;gap:22px;max-width:680px;margin-top:20px}
+.form fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
+.form legend,.form label.l{font:700 18px "Inter Tight",Arial;margin-bottom:6px}
+.choice{display:flex;align-items:center;gap:14px;min-height:56px;padding:10px 16px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;font-size:17px}
+.choice:has(input:checked){border-color:var(--blue);background:var(--panel)}
+.choice input{width:22px;height:22px;accent-color:var(--blue)}
+.rate{display:grid;gap:8px}
+.rate .choice b{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--panel);font:700 18px "Inter Tight",Arial}
+.rate .choice input{position:absolute;opacity:0}
+.rate .choice:has(input:checked) b{background:var(--blue);color:#fff}
+.inp{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;font:16px Inter,Arial;background:var(--bg);color:var(--ink)}
+textarea.inp{min-height:140px;resize:vertical}
+.msg{padding:14px 16px;border-radius:12px;background:var(--panel);font-weight:600}
+.msg.err{color:var(--bad)}.msg.ok{color:var(--ok)}
+.tbl{overflow-x:auto}
+.tbl table{border-collapse:collapse;width:100%;font-size:15px}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+.stat{background:var(--panel);border-radius:12px;padding:12px 14px}.stat b{display:block;font:700 30px "Inter Tight",Arial}
 footer{padding:28px 0 40px;color:var(--soft);font-size:15px}
 footer .links{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px}
+@media(max-width:600px){.bar{position:static}.tabs{top:0}}
 @media(max-width:700px){.quiz{grid-template-columns:minmax(0,1fr)}.topics{grid-template-columns:repeat(2,minmax(0,1fr))}.topics .btn{font-size:14px}.tabs{top:0;position:static}}
 </style>
 </head>
@@ -108,8 +137,9 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px}
   </div>
 </div></header>
 <main id="app"></main>
-<footer><div class="wrap"><div id="foot"></div><div class="links"><a href="#tests" id="f-tests"></a><a href="#news" id="f-news"></a><a href="https://t.me/+_DBCjh0E_4phZjEy" target="_blank" rel="noopener" id="f-tg"></a></div></div></footer>
+<footer><div class="wrap"><div id="foot"></div><div class="links"><a href="#tests" id="f-tests"></a><a href="#news" id="f-news"></a><a href="https://t.me/+_DBCjh0E_4phZjEy" target="_blank" rel="noopener" id="f-tg"></a><a href="#feedback" id="f-fb"></a><a href="#teachers" id="f-te"></a></div></div></footer>
 <script src="data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 {
 const T=[
@@ -186,9 +216,9 @@ function card(c){const d=D(c),U=u();
  r('prac',d.prac&&d.prac.length?U.topics(d.prac.length):'',`#${c.id}-prac`)+
  r('siw',d.siw&&d.siw.length?U.topics(d.siw.length):'',`#${c.id}-siw`)+
  r('exam',d.exam&&d.exam.length?U.qs(d.exam.length):'',`#${c.id}-exam`)+
- r('syl',langs(c.langs),`#${c.id}-docs`)+r('chrono','','')+`</article>`}
+ r('syl',langs(c.langs),`#${c.id}-docs`)+r('chrono','','')+`<p class="upd" style="margin:8px 6px 4px">${esc(U.upd)} ${UPDATED}</p></article>`}
 function home(){const U=u();
- let h=`<section class="hero"><div class="wrap"><h1>${esc(U.h1)}</h1><p>${esc(U.lead)}</p><label class="searchlab" for="q">${esc(U.search)}</label><input class="search" id="q" type="search" placeholder="${esc(U.ph)}" value="${esc(flt)}" autocomplete="off"><div id="res" class="res" aria-live="polite"></div><div class="quick"><a class="chip hot" href="#tests">${esc(U.tests)}</a><a class="chip" href="#news">${esc(U.news)}</a><a class="chip" href="https://t.me/+_DBCjh0E_4phZjEy" target="_blank" rel="noopener">${esc(U.tg)}</a></div></div></section>`;
+ let h=`<section class="hero"><div class="wrap"><h1>${esc(U.h1)}</h1><p>${esc(U.lead)}</p><label class="searchlab" for="q">${esc(U.search)}</label><input class="search" id="q" type="search" placeholder="${esc(U.ph)}" value="${esc(flt)}" autocomplete="off"><div id="res" class="res" aria-live="polite"></div><div class="quick"><a class="chip hot" href="#tests">${esc(U.tests)}</a><a class="chip" href="#feedback">${esc(U.fb)}</a><a class="chip" href="#news">${esc(U.news)}</a><a class="chip" href="https://t.me/+_DBCjh0E_4phZjEy" target="_blank" rel="noopener">${esc(U.tg)}</a></div></div></section>`;
  for(const f of['med','ped','int']){const cs=C.filter(c=>c.fac===f);if(!cs.length)continue;
   h+=`<section class="sec"><div class="wrap"><h2>${esc(U.fac[f])}</h2><p class="sub">${esc(U.facsub[f])}</p><div class="grid">${cs.map(card).join('')}</div></div></section>`}
  $('app').innerHTML=h;search();
@@ -201,12 +231,12 @@ function search(){const box=$('res');if(!box)return;const q=flt.trim().toLowerCa
 function course(c,t){const U=u(),pl=pickLang(c),d=c.data[pl];tab=t;
  const tabs=['lec','prac','siw','exam','docs'].filter(k=>k==='docs'||(d[k]&&d[k].length));
  if(!tabs.includes(tab))tab=tabs[0];
- let h=`<section class="sec"><div class="wrap"><div class="crumbs"><a href="#">${esc(U.back)}</a></div><div class="ctitle"><h2>${esc(U.disc[c.d])}</h2></div><p class="meta">${esc(U.fac[c.fac])} · ${c.year} ${esc(U.kurs)} · ${esc(U.sem)} ${esc(c.sem)}</p>`;
+ let h=`<section class="sec"><div class="wrap"><div class="crumbs"><a href="#">${esc(U.back)}</a></div><div class="ctitle"><h2>${esc(U.disc[c.d])}</h2></div><p class="meta">${esc(U.fac[c.fac])} · ${c.year} ${esc(U.kurs)} · ${esc(U.sem)} ${esc(c.sem)} · <span class="upd">${esc(U.upd)} ${UPDATED}</span></p>`;
  if(c.langs.length>1)h+=`<div class="cl"><span class="h">${esc(U.lang)}</span>${c.langs.map(l=>`<button class="btn" data-cl="${l}" aria-pressed="${l===pl}">${LN[l]}</button>`).join('')}</div>`;
  h+=`<div class="tabs" role="tablist">${tabs.map(k=>`<a class="tab" role="tab" href="#${c.id}-${k}" aria-selected="${k===tab}" style="display:flex;align-items:center;text-decoration:none">${esc(U[k==='docs'?'docs':k])}</a>`).join('')}</div><div id="panel"></div></div></section>`;
  $('app').innerHTML=h;panel(c)}
 function panel(c){const U=u(),pl=pickLang(c),d=c.data[pl],p=$('panel');
- if(tab==='docs'){p.innerHTML=`<div class="docs">${c.langs.map(l=>`<a class="doc" href="syllabus-${c.file}-${l}.pdf" target="_blank" rel="noopener">${esc(U.syl)} · ${LN[l]}<span>${esc(U.open)}</span></a>`).join('')}<div class="doc" style="color:var(--soft)">${esc(U.chrono)}<span><i>${esc(U.none)}</i></span></div></div>`;return}
+ if(tab==='docs'){p.innerHTML=`<div class="docs">${c.langs.map(l=>`<a class="doc" href="syllabus-${c.file}-${l}.pdf" target="_blank" rel="noopener">${esc(U.syl)} · ${LN[l]} (PDF)<span>${esc(U.open)}</span></a>`).join('')}<div class="doc" style="color:var(--soft)">${esc(U.chrono)}<span><i>${esc(U.none)}</i></span></div></div><p class="upd" style="margin-top:12px">${esc(U.wordNote)} <a href="#teachers">${esc(U.te)}</a></p><h3 style="margin-top:24px">${esc(U.read)}</h3><div class="cl">${c.langs.map(l=>`<button class="btn" data-rd="${l}" aria-pressed="${l===pl}">${esc(U.syl)} ${LN[l]}</button>`).join('')}</div><div id="rd"></div>`;readDoc(c,pl);p.querySelectorAll('[data-rd]').forEach(b=>b.addEventListener('click',()=>{p.querySelectorAll('[data-rd]').forEach(x=>x.setAttribute('aria-pressed',x===b));readDoc(c,b.dataset.rd)}));return}
  const items=d[tab]||[];
  const qz=(c.d==='prop'&&tab==='lec')?6:0;
  p.innerHTML=`<input class="filter" id="flt" type="search" placeholder="${esc(U.filter)}" value=""><div id="lst"></div>`;
@@ -233,11 +263,81 @@ function answer(j){if(answered)return;answered=true;const U=u(),it=Q[cur][qi],ok
  $('fb').innerHTML=`<div class="ex"><b style="color:var(${ok?'--ok':'--bad'})">${esc(ok?U.right:U.wrong)}</b>${esc(it.e[lang])}</div><div class="act" style="margin-top:12px"><button class="btn primary" id="q-next">${esc(qi===Q[cur].length-1?U.finish:U.next)}</button></div>`;$('q-next').focus()}
 function pick(i){cur=i;qi=0;score=0;answered=false;tests()}
 function news(){const U=u();$('app').innerHTML=`<section class="sec"><div class="wrap"><div class="crumbs"><a href="#">${esc(U.back)}</a></div><h2>${esc(U.news)}</h2>${NEWS.map(n=>`<article class="post"><time>${esc(n.d)}</time><h3>${esc(n.t[lang])}</h3><p style="margin:6px 0 0">${esc(n.b[lang])}</p></article>`).join('')}</div></section>`}
+let recovery=/type=(invite|recovery)/.test(location.hash);
+const SB_URL='https://snhgxgyxoidisywrbddp.supabase.co',SB_KEY='sb_publishable_fTpLRcnY3PfflnAsqMOcCg_Yy7Ck6h7';
+const UPDATED='28.11.2026';
+let sb=null;try{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,detectSessionInUrl:true,flowType:'implicit'}})}catch(e){}
+Object.assign(UI.ru,{fb:'Оставить отзыв',fbH:'Отзыв',fbLead:'Отзыв анонимный: имя и почта не собираются. С одного устройства — один отзыв о платформе, о каждой лекции и о каждом преподавателе. Отзывы читают преподаватели кафедры после входа.',about:'О чём ваш отзыв?',tt:{platform:'Платформа',lecture:'Лекция (тема)',teacher:'Преподаватель практических занятий',lecturer:'Лектор'},rq:{platform:'Насколько платформа помогает вам в учёбе?',lecture:'Насколько понятной и полезной была лекция?',teacher:'Как вы оцениваете занятия преподавателя?',lecturer:'Как вы оцениваете лектора?'},rl:['Совсем плохо','Плохо','Средне','Хорошо','Отлично'],rlp:['Совсем не помогает','Мало помогает','Средне','Помогает','Очень помогает'],which:'Какая лекция?',who:'Фамилия и инициалы преподавателя',yourc:'Ваш курс (необязательно)',nocourse:'Не указывать',cmt:'Что нравится, чего не хватает, что исправить (необязательно)',send:'Отправить отзыв',sending:'Отправляем…',thanks:'Спасибо! Отзыв отправлен.',dup:'С этого устройства отзыв об этом уже отправлен.',needR:'Выберите оценку от 1 до 5.',needT:'Укажите, о ком или о какой лекции отзыв.',neterr:'Не удалось отправить. Проверьте интернет и попробуйте ещё раз.',te:'Преподавателям',teH:'Вход для преподавателей',email:'Почта',pass:'Пароль',login:'Войти',logout:'Выйти',forgot:'Забыли пароль?',resetSent:'Письмо для смены пароля отправлено, если такая почта зарегистрирована.',badLogin:'Неверная почта или пароль.',teNote:'Доступ только для преподавателей кафедры. Попросите администратора прислать приглашение на вашу почту.',setPass:'Задайте пароль',newPass:'Новый пароль (не меньше 8 символов)',save:'Сохранить',saved:'Пароль сохранён.',fbList:'Отзывы студентов',words:'Файлы Word (силлабусы)',dl:'Скачать',avg:'Средняя оценка',cnt:'Отзывов',all:'Все',date:'Дата',type:'О чём',target:'Кому / тема',rating:'Оценка',course:'Курс',comment:'Комментарий',noFb:'Отзывов пока нет.',read:'Читать на сайте',toc:'Содержание',upd:'Обновлено',wordNote:'Файл Word доступен преподавателям после входа.',loading:'Загрузка…'});
+Object.assign(UI.tj,{fb:'Фикр гузоштан',fbH:'Фикру мулоҳиза',fbLead:'Фикр беном аст: ном ва почта ҷамъ карда намешаванд. Аз як дастгоҳ — як фикр дар бораи платформа, ҳар лексия ва ҳар омӯзгор. Фикрҳоро омӯзгорони кафедра пас аз воридшавӣ мехонанд.',about:'Фикри шумо дар бораи чист?',tt:{platform:'Платформа',lecture:'Лексия (мавзӯъ)',teacher:'Омӯзгори дарсҳои амалӣ',lecturer:'Лектор'},rq:{platform:'Платформа ба таҳсили шумо чӣ қадар ёрӣ мерасонад?',lecture:'Лексия чӣ қадар фаҳмо ва муфид буд?',teacher:'Дарсҳои омӯзгорро чӣ тавр баҳо медиҳед?',lecturer:'Лекторро чӣ тавр баҳо медиҳед?'},rl:['Хеле бад','Бад','Миёна','Хуб','Аъло'],rlp:['Тамоман ёрӣ намерасонад','Кам ёрӣ мерасонад','Миёна','Ёрӣ мерасонад','Хеле ёрӣ мерасонад'],which:'Кадом лексия?',who:'Насаб ва инисиалҳои омӯзгор',yourc:'Курси шумо (ихтиёрӣ)',nocourse:'Нишон надодан',cmt:'Чӣ писанд аст, чӣ намерасад, чиро ислоҳ кардан лозим (ихтиёрӣ)',send:'Фиристодан',sending:'Фиристода мешавад…',thanks:'Ташаккур! Фикр фиристода шуд.',dup:'Аз ин дастгоҳ дар ин бора аллакай фикр фиристода шудааст.',needR:'Баҳоро аз 1 то 5 интихоб кунед.',needT:'Нишон диҳед, ки фикр дар бораи кӣ ё кадом лексия аст.',neterr:'Фиристода нашуд. Интернетро санҷед ва боз кӯшиш кунед.',te:'Барои омӯзгорон',teH:'Воридшавӣ барои омӯзгорон',email:'Почта',pass:'Парол',login:'Ворид шудан',logout:'Баромадан',forgot:'Паролро фаромӯш кардед?',resetSent:'Агар чунин почта сабт шуда бошад, мактуб барои иваз кардани парол фиристода шуд.',badLogin:'Почта ё парол нодуруст аст.',teNote:'Танҳо барои омӯзгорони кафедра. Аз администратор хоҳиш кунед, ки ба почтаи шумо даъватнома фиристад.',setPass:'Паролро муқаррар кунед',newPass:'Пароли нав (на камтар аз 8 аломат)',save:'Нигоҳ доштан',saved:'Парол нигоҳ дошта шуд.',fbList:'Фикрҳои донишҷӯён',words:'Файлҳои Word (силлабусҳо)',dl:'Боргирӣ',avg:'Баҳои миёна',cnt:'Фикрҳо',all:'Ҳама',date:'Сана',type:'Дар бораи чӣ',target:'Ба кӣ / мавзӯъ',rating:'Баҳо',course:'Курс',comment:'Шарҳ',noFb:'Ҳоло фикр нест.',read:'Дар сайт хондан',toc:'Мундариҷа',upd:'Навсозӣ',wordNote:'Файли Word барои омӯзгорон пас аз воридшавӣ дастрас аст.',loading:'Бор мешавад…'});
+Object.assign(UI.en,{fb:'Leave feedback',fbH:'Feedback',fbLead:'Feedback is anonymous: no name or email is collected. One review per device about the platform, each lecture and each teacher. Department teachers read the reviews after signing in.',about:'What is your feedback about?',tt:{platform:'The platform',lecture:'A lecture (topic)',teacher:'Practical class teacher',lecturer:'Lecturer'},rq:{platform:'How much does the platform help your studies?',lecture:'How clear and useful was the lecture?',teacher:"How do you rate the teacher's classes?",lecturer:'How do you rate the lecturer?'},rl:['Very poor','Poor','Average','Good','Excellent'],rlp:['Does not help at all','Helps a little','Average','Helps','Helps a lot'],which:'Which lecture?',who:"Teacher's surname and initials",yourc:'Your course (optional)',nocourse:'Prefer not to say',cmt:'What you like, what is missing, what to fix (optional)',send:'Send feedback',sending:'Sending…',thanks:'Thank you! Your feedback was sent.',dup:'Feedback on this has already been sent from this device.',needR:'Choose a rating from 1 to 5.',needT:'Say who or which lecture the feedback is about.',neterr:'Could not send. Check your connection and try again.',te:'For teachers',teH:'Teacher sign-in',email:'Email',pass:'Password',login:'Sign in',logout:'Sign out',forgot:'Forgot password?',resetSent:'If this email is registered, a password reset message has been sent.',badLogin:'Wrong email or password.',teNote:'Department teachers only. Ask the administrator to send an invitation to your email.',setPass:'Set your password',newPass:'New password (at least 8 characters)',save:'Save',saved:'Password saved.',fbList:'Student feedback',words:'Word files (syllabi)',dl:'Download',avg:'Average rating',cnt:'Reviews',all:'All',date:'Date',type:'About',target:'Who / topic',rating:'Rating',course:'Course',comment:'Comment',noFb:'No feedback yet.',read:'Read on the site',toc:'Contents',upd:'Updated',wordNote:'The Word file is available to teachers after sign-in.',loading:'Loading…'});
+function devId(){let d=null;try{d=localStorage.getItem('tabk-dev')}catch(e){}if(!d){d=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());try{localStorage.setItem('tabk-dev',d)}catch(e){}}return d}
+const courseName=c=>`${u().fac[c.fac]}, ${c.year} ${u().kurs} — ${u().disc[c.d]}`;
+let fbType='platform';
+function feedbackPage(){const U=u();const lec=C[0].data[C[0].langs.includes(lang)?lang:'ru'].lec||[];
+ $('app').innerHTML=`<section class="sec"><div class="wrap"><div class="crumbs"><a href="#">${esc(U.back)}</a></div><h2>${esc(U.fbH)}</h2><p class="sub">${esc(U.fbLead)}</p>
+ <form class="form" id="fbf" novalidate>
+ <fieldset><legend>${esc(U.about)}</legend>${['platform','lecture','teacher','lecturer'].map(k=>`<label class="choice"><input type="radio" name="tt" id="tt-${k}" value="${k}" ${k===fbType?'checked':''}>${esc(U.tt[k])}</label>`).join('')}</fieldset>
+ <div id="tgt"></div>
+ <fieldset><legend id="rq"></legend><div class="rate" id="rate"></div></fieldset>
+ <div><label class="l" for="fbc">${esc(U.yourc)}</label><select class="inp" id="fbc"><option value="">${esc(U.nocourse)}</option>${C.map(c=>`<option value="${c.id}">${esc(courseName(c))}</option>`).join('')}</select></div>
+ <div><label class="l" for="fbm">${esc(U.cmt)}</label><textarea class="inp" id="fbm" maxlength="2000"></textarea></div>
+ <div id="fbmsg" aria-live="polite"></div>
+ <div><button class="btn primary" id="fbs" type="submit" style="min-height:54px;padding:0 28px;font-size:18px">${esc(U.send)}</button></div></form></div></section>`;
+ const draw=()=>{const tg=$('tgt');
+  tg.innerHTML=fbType==='lecture'?`<label class="l" for="fbt">${esc(U.which)}</label><select class="inp" id="fbt"><option value=""></option>${lec.map((x,i)=>`<option value="${i+1}">${i+1}. ${esc(x.t.slice(0,110))}</option>`).join('')}</select>`:(fbType==='platform'?'':`<label class="l" for="fbt">${esc(U.who)}</label><input class="inp" id="fbt" maxlength="80" autocomplete="off">`);
+  $('rq').textContent=U.rq[fbType];const L=fbType==='platform'?U.rlp:U.rl;
+  $('rate').innerHTML=L.map((t,i)=>`<label class="choice"><input type="radio" name="rt" id="rt-${i+1}" value="${i+1}"><b>${i+1}</b>${esc(t)}</label>`).join('')};
+ draw();
+ $('fbf').addEventListener('change',e=>{if(e.target.name==='tt'){fbType=e.target.value;draw()}});
+ $('fbf').addEventListener('submit',async e=>{e.preventDefault();const m=$('fbmsg');
+  const r=+((document.querySelector('input[name=rt]:checked')||{}).value||0);
+  let target='';if(fbType!=='platform'){target=(($('fbt')||{}).value||'').trim();if(fbType!=='lecture')target=target.replace(/\s+/g,' ').toLowerCase().replace(/(^|[\s.])\S/g,s=>s.toUpperCase())}
+  if(fbType!=='platform'&&!target){m.innerHTML=`<div class="msg err">${esc(U.needT)}</div>`;return}
+  if(!r){m.innerHTML=`<div class="msg err">${esc(U.needR)}</div>`;return}
+  const b=$('fbs');b.disabled=true;b.textContent=U.sending;
+  try{const res=await fetch(SB_URL+'/rest/v1/feedback',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({device:devId(),target_type:fbType,target:fbType==='lecture'?'L'+target:target,rating:r,course:$('fbc').value||null,lang,comment:$('fbm').value.trim()||null})});
+   if(res.status===201){m.innerHTML=`<div class="msg ok">${esc(U.thanks)}</div>`;$('fbm').value=''}
+   else if(res.status===409){m.innerHTML=`<div class="msg err">${esc(U.dup)}</div>`}
+   else throw new Error(res.status)}catch(err){m.innerHTML=`<div class="msg err">${esc(U.neterr)}</div>`}
+  b.disabled=false;b.textContent=U.send})}
+async function teachersPage(){const U=u();
+ const shell=inner=>{$('app').innerHTML=`<section class="sec"><div class="wrap"><div class="crumbs"><a href="#">${esc(U.back)}</a></div><h2>${esc(U.teH)}</h2>${inner}</div></section>`};
+ if(!sb){shell(`<p class="msg err">${esc(U.neterr)}</p>`);return}
+ const {data:{session}}=await sb.auth.getSession();
+ if(session&&recovery){shell(`<form class="form" id="pf"><div><label class="l" for="np">${esc(U.newPass)}</label><input class="inp" id="np" type="password" minlength="8" autocomplete="new-password"></div><div id="pm"></div><div><button class="btn primary" type="submit">${esc(U.save)}</button></div></form>`);
+  $('pf').addEventListener('submit',async e=>{e.preventDefault();const p=$('np').value;if(p.length<8)return;const {error}=await sb.auth.updateUser({password:p});$('pm').innerHTML=error?`<div class="msg err">${esc(error.message)}</div>`:`<div class="msg ok">${esc(U.saved)}</div>`;if(!error){recovery=false;setTimeout(teachersPage,900)}});return}
+ if(!session){shell(`<p class="sub">${esc(U.teNote)}</p><form class="form" id="lf"><div><label class="l" for="le">${esc(U.email)}</label><input class="inp" id="le" type="email" autocomplete="username"></div><div><label class="l" for="lp">${esc(U.pass)}</label><input class="inp" id="lp" type="password" autocomplete="current-password"></div><div id="lm" aria-live="polite"></div><div class="act"><button class="btn primary" type="submit">${esc(U.login)}</button><button class="btn" type="button" id="lr">${esc(U.forgot)}</button></div></form>`);
+  $('lf').addEventListener('submit',async e=>{e.preventDefault();const {error}=await sb.auth.signInWithPassword({email:$('le').value.trim(),password:$('lp').value});if(error)$('lm').innerHTML=`<div class="msg err">${esc(U.badLogin)}</div>`;else teachersPage()});
+  $('lr').addEventListener('click',async()=>{const em=$('le').value.trim();if(!em){$('le').focus();return}await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+'/'});$('lm').innerHTML=`<div class="msg ok">${esc(U.resetSent)}</div>`});return}
+ shell(`<p class="sub">${esc(session.user.email)} · <button class="btn" id="lo" style="min-height:36px">${esc(U.logout)}</button></p><h3 style="margin-top:20px">${esc(U.words)}</h3><div class="docs" id="wd"><p class="empty">${esc(U.loading)}</p></div><h3 style="margin-top:30px">${esc(U.fbList)}</h3><div id="fbs2"><p class="empty">${esc(U.loading)}</p></div>`);
+ $('lo').addEventListener('click',async()=>{await sb.auth.signOut();teachersPage()});
+ const {data:files}=await sb.storage.from('teacher-docs').list('',{limit:100,sortBy:{column:'name',order:'asc'}});
+ const fl=(files||[]).filter(f=>f.name&&!f.name.startsWith('.'));
+ const urls=await Promise.all(fl.map(f=>sb.storage.from('teacher-docs').createSignedUrl(f.name,3600,{download:true})));
+ $('wd').innerHTML=fl.length?fl.map((f,i)=>`<a class="doc" href="${esc((urls[i].data||{}).signedUrl||'#')}">${esc(f.name)}<span>${esc(U.dl)}</span></a>`).join(''):`<p class="empty">—</p>`;
+ const {data:rows,error}=await sb.from('feedback').select('created_at,target_type,target,rating,course,lang,comment').order('created_at',{ascending:false}).limit(1000);
+ const box=$('fbs2');if(error){box.innerHTML=`<p class="msg err">${esc(error.message)}</p>`;return}
+ if(!rows.length){box.innerHTML=`<p class="empty">${esc(U.noFb)}</p>`;return}
+ const lecT=C[0].data.ru.lec;
+ const tname=r=>r.target_type==='lecture'?((lecT[+r.target.slice(1)-1]||{}).t||r.target).slice(0,80):r.target;
+ const groups={};rows.forEach(r=>{const k=r.target_type;(groups[k]=groups[k]||[]).push(r.rating)});
+ let f='all';
+ const render=()=>{const rs=rows.filter(r=>f==='all'||r.target_type===f);const avg=rs.length?(rs.reduce((a,r)=>a+r.rating,0)/rs.length).toFixed(2):'—';
+  box.innerHTML=`<div class="cl">${['all','platform','lecture','teacher','lecturer'].map(k=>`<button class="btn" data-ff="${k}" aria-pressed="${k===f}">${esc(k==='all'?U.all:U.tt[k])}</button>`).join('')}</div><div class="stats"><div class="stat"><b>${rs.length}</b>${esc(U.cnt)}</div><div class="stat"><b>${avg}</b>${esc(U.avg)}</div></div><div class="tbl"><table><thead><tr><th>${esc(U.date)}</th><th>${esc(U.type)}</th><th>${esc(U.target)}</th><th>${esc(U.rating)}</th><th>${esc(U.course)}</th><th>${esc(U.comment)}</th></tr></thead><tbody>${rs.map(r=>{const c=C.find(x=>x.id===r.course);return `<tr><td style="white-space:nowrap">${esc(new Date(r.created_at).toLocaleDateString('ru-RU'))}</td><td>${esc(U.tt[r.target_type]||r.target_type)}</td><td>${esc(tname(r))}</td><td><b>${esc(r.rating)}</b></td><td>${c?esc(c.year+' '+U.kurs+', '+U.fac[c.fac]):''}</td><td>${esc(r.comment||'')}</td></tr>`}).join('')}</tbody></table></div>`;
+  box.querySelectorAll('[data-ff]').forEach(b=>b.addEventListener('click',()=>{f=b.dataset.ff;render()}))};
+ render()}
+const docCache={};
+async function readDoc(c,l){const U=u(),box=$('rd');box.innerHTML=`<p class="empty">${esc(U.loading)}</p>`;const k=c.file+'-'+l;
+ try{if(!docCache[k]){const r=await fetch('read-syllabus-'+k+'.html');if(!r.ok)throw 0;docCache[k]=await r.text()}
+  box.innerHTML=docCache[k].replace('{TOC}',esc(U.toc));
+  box.querySelectorAll('[data-s]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=document.getElementById(a.dataset.s);if(t)t.scrollIntoView({behavior:'smooth'})}))}
+ catch(e){box.innerHTML=`<p class="msg err">${esc(U.neterr)}</p>`}}
+
 function route(scroll){const U=u();document.documentElement.lang=lang==='tj'?'tg':lang;
- $('dept').textContent=U.dept;$('uni').textContent=U.uni;$('foot').textContent=U.foot;$('f-tests').textContent=U.tests;$('f-news').textContent=U.news;$('f-tg').textContent=U.tg;
+ $('dept').textContent=U.dept;$('uni').textContent=U.uni;$('foot').textContent=U.foot;$('f-tests').textContent=U.tests;$('f-news').textContent=U.news;$('f-tg').textContent=U.tg;$('f-fb').textContent=U.fb;$('f-te').textContent=U.te;
  document.querySelectorAll('.lg').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
  const h=location.hash.slice(1);
- if(h==='tests')tests();else if(h==='news')news();
+ if(recovery)teachersPage();else if(h==='tests')tests();else if(h==='news')news();else if(h==='feedback')feedbackPage();else if(h==='teachers')teachersPage();
  else{const m=h.match(/^([a-z0-9]+)-(lec|prac|siw|exam|docs)$/);const c=m&&C.find(x=>x.id===m[1]);if(c)course(c,m[2]);else home()}
  if(scroll)scrollTo(0,0)}
 addEventListener('hashchange',()=>route(true));
